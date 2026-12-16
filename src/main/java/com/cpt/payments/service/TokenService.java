@@ -67,24 +67,19 @@ public class TokenService {
 		
 		httpRequest.setHttpHeaders(httpHeaders);
 		
-		System.out.println("TokenService:: Making HTTP Call for httpRequest:" + httpRequest);
 
 		ResponseEntity<String> outhTokenResponse = httpClientUtil.makeHttpRequest(
 				httpRequest);
 		
 		String resBodyAsJson = outhTokenResponse.getBody();
 		
-		System.out.println("Got outhTokenResponse: " + outhTokenResponse);
-		System.out.println("Got resBodyAsJson: " + resBodyAsJson);
 		
 		TokenResponse responseAsObj = gson.fromJson(
 				resBodyAsJson, TokenResponse.class);
 
-		System.out.println("TokenResponse as Java Object responseAsObj: " + responseAsObj);
 		
 		accessToken = responseAsObj.getAccessToken();
 		
-		System.out.println("Returning accessToken: " + accessToken);
 		
 		return accessToken;
 	}

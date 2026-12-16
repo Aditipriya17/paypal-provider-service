@@ -33,6 +33,5 @@ mvn spring-boot:run
 ## Next steps
 
 - [ ] Call the PayPal Create Order and Capture Order APIs
-- [ ] Remove credentials and tokens from log output
 - [ ] Refresh tokens on expiry
 - [ ] Add timeouts, error responses, idempotency and tests

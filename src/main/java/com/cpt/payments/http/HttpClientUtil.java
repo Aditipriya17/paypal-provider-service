@@ -20,7 +20,6 @@ public class HttpClientUtil {
     public ResponseEntity<String> makeHttpRequest(
     		HttpRequest httpRequest) {
         try {
-        	System.out.println("HttpClientUtil:: Making HTTP Call for httpRequest:" + httpRequest);
             
             HttpEntity<Object> entity = new HttpEntity<>(
             		httpRequest.getRequest(), httpRequest.getHttpHeaders());
@@ -28,7 +27,6 @@ public class HttpClientUtil {
             ResponseEntity<String> httpResponseObj = restTemplate.exchange(httpRequest.getUrl(), 
             		httpRequest.getMethod(), entity, String.class);
            
-            System.out.println("Got HTTP Response httpResponseObj:" + httpResponseObj);
             return httpResponseObj;
         } catch (HttpClientErrorException | HttpServerErrorException ex) {
         	ex.printStackTrace();

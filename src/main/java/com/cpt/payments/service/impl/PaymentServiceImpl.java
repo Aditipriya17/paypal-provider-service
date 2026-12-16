@@ -25,7 +25,6 @@ public class PaymentServiceImpl implements PaymentService {
 		// TODO Auto-generated method stub call Paypal createOrder API
 		
 		String accessToken = tokenService.getAccessToken();
-		System.out.println("Got access token: " + accessToken);
 		
 		
 		OrderDTO orderDTO = new OrderDTO();
